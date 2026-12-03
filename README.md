@@ -109,4 +109,4 @@ pytest -q
 
 ## Built with
 
-Python standard library, GitHub REST API, GitHub Actions, Groq free tier (`llama-3.3-70b-versatile` by default, set `STATUS_AGENT_MODEL` to change). Built with Claude as an AI coding assistant; design, review and decisions are mine.
+Python standard library, GitHub REST API, GitHub Actions, Groq free tier (`openai/gpt-oss-120b` by default, set `STATUS_AGENT_MODEL` to change). Built with Claude as an AI coding assistant; design, review and decisions are mine.
