@@ -1,10 +1,13 @@
 name: Weekly status report
 # Reads this repo's milestones and issues, writes reports/status-<date>.md and
 # reports/raid-<date>.md, and commits them. Mondays 13:17 UTC (7:17am Dallas),
-# and again whenever an issue is opened, closed, relabelled or moved between milestones.
+# and again whenever an issue is opened, closed, relabelled, moved between milestones or
+# commented on (comments can update RAID fields such as Outcome).
 on:
   issues:
     types: [opened, closed, reopened, labeled, unlabeled, milestoned, demilestoned]
+  issue_comment:
+    types: [created, edited]
   schedule:
     - cron: "17 13 * * 1"
   workflow_dispatch:

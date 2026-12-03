@@ -99,7 +99,7 @@ pytest -q
 
 ## Weekly run
 
-[.github/workflows/weekly-status.yml](.github/workflows/weekly-status.yml) runs every Monday, on demand, and whenever an issue is opened, closed, relabelled or moved between milestones. It reads this repo's issues with the built-in Actions token, and commits `reports/status-<date>.md` and `reports/raid-<date>.md`. Add a `GROQ_API_KEY` repository secret to turn on the AI summary. Everything runs on free tiers.
+[.github/workflows/weekly-status.yml](.github/workflows/weekly-status.yml) runs every Monday, on demand, and whenever an issue is opened, closed, relabelled, moved between milestones or commented on. It reads this repo's issues with the built-in Actions token, and commits `reports/status-<date>.md` and `reports/raid-<date>.md`. Add a `GROQ_API_KEY` repository secret to turn on the AI summary. Everything runs on free tiers.
 
 ## Limits
 
