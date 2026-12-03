@@ -1,0 +1,615 @@
+{
+  "program": "Two-pass AI evaluation",
+  "repo": "Dev-Fola/llm-two-pass-eval (snapshot rebuilt from its program pack)",
+  "milestones": [
+    {
+      "number": 1,
+      "title": "Baseline eval published (Gemini Flash-Lite, 25 claims)",
+      "due_on": "2026-11-30",
+      "created_at": "2026-11-30T14:00:00Z",
+      "closed_at": "2026-11-30T22:00:00Z",
+      "description": "Key: M1\nBaseline due: 2026-11-30\nDepends on: \u2014"
+    },
+    {
+      "number": 2,
+      "title": "Dashboard live + CI on every push + Docker",
+      "due_on": "2026-11-30",
+      "created_at": "2026-11-30T14:00:00Z",
+      "closed_at": "2026-11-30T23:30:00Z",
+      "description": "Key: M2\nBaseline due: 2026-11-30\nDepends on: \u2014"
+    },
+    {
+      "number": 3,
+      "title": "Second-model support built and tested",
+      "due_on": "2026-11-30",
+      "created_at": "2026-11-30T14:00:00Z",
+      "closed_at": "2026-12-01T19:00:00Z",
+      "description": "Key: M3\nBaseline due: 2026-11-30\nDepends on: \u2014"
+    },
+    {
+      "number": 4,
+      "title": "Second model: full 25-claim run",
+      "due_on": "2026-12-03",
+      "created_at": "2026-11-30T14:00:00Z",
+      "closed_at": "2026-12-03T17:00:00Z",
+      "description": "Key: M4\nBaseline due: 2026-12-01\nDepends on: M1, M3",
+      "due_on_history": [
+        {
+          "at": "2026-12-01T21:00:00Z",
+          "due_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Results, comparison and write-up published",
+      "due_on": "2026-12-03",
+      "created_at": "2026-11-30T14:00:00Z",
+      "closed_at": "2026-12-03T19:00:00Z",
+      "description": "Key: M5\nBaseline due: 2026-12-01\nDepends on: M4",
+      "due_on_history": [
+        {
+          "at": "2026-12-01T21:00:00Z",
+          "due_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Ship decision on the audit pass",
+      "due_on": "2026-12-03",
+      "created_at": "2026-11-30T14:00:00Z",
+      "closed_at": "2026-12-03T20:00:00Z",
+      "description": "Key: M6\nBaseline due: 2026-12-01\nDepends on: M5",
+      "due_on_history": [
+        {
+          "at": "2026-12-01T21:00:00Z",
+          "due_on": "2026-12-03"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "title": "Build the synthetic test set: 25 claims, 139 planted discrepancies",
+      "milestone": 1,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:05:00Z",
+      "closed_at": "2026-11-30T17:00:00Z",
+      "labels": [],
+      "body": "",
+      "number": 1
+    },
+    {
+      "title": "Run Gemini Flash-Lite: single pass vs two pass",
+      "milestone": 1,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:10:00Z",
+      "closed_at": "2026-11-30T21:30:00Z",
+      "labels": [],
+      "body": "",
+      "number": 2
+    },
+    {
+      "title": "Streamlit dashboard on Community Cloud",
+      "milestone": 2,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:15:00Z",
+      "closed_at": "2026-11-30T23:00:00Z",
+      "labels": [],
+      "body": "",
+      "number": 3
+    },
+    {
+      "title": "GitHub Actions CI: pytest on every push",
+      "milestone": 2,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:15:00Z",
+      "closed_at": "2026-11-30T23:10:00Z",
+      "labels": [],
+      "body": "",
+      "number": 4
+    },
+    {
+      "title": "Dockerfile so the eval runs anywhere",
+      "milestone": 2,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:15:00Z",
+      "closed_at": "2026-11-30T23:20:00Z",
+      "labels": [],
+      "body": "",
+      "number": 5
+    },
+    {
+      "title": "Ollama provider (local model)",
+      "milestone": 3,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:20:00Z",
+      "closed_at": "2026-11-30T22:30:00Z",
+      "labels": [],
+      "body": "",
+      "number": 6
+    },
+    {
+      "title": "Gemma provider (Gemini API)",
+      "milestone": 3,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:20:00Z",
+      "closed_at": "2026-11-30T22:30:00Z",
+      "labels": [],
+      "body": "",
+      "number": 7
+    },
+    {
+      "title": "Full 25-claim run on a second model family",
+      "milestone": 4,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:25:00Z",
+      "closed_at": "2026-12-03T17:00:00Z",
+      "labels": [],
+      "body": "",
+      "number": 8
+    },
+    {
+      "title": "Write-up: results, three-model comparison, README",
+      "milestone": 5,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:25:00Z",
+      "closed_at": "2026-12-03T19:00:00Z",
+      "labels": [],
+      "body": "",
+      "number": 9
+    },
+    {
+      "title": "Write the ship decision on the audit pass",
+      "milestone": 6,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:25:00Z",
+      "closed_at": "2026-12-03T20:00:00Z",
+      "labels": [],
+      "body": "",
+      "number": 10
+    },
+    {
+      "title": "Free-tier vendors throttle or go down mid-run",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:30:00Z",
+      "closed_at": "2026-12-01T21:00:00Z",
+      "labels": [
+        "risk"
+      ],
+      "body": "ID: R1\nLikelihood: High\nImpact: High\nOutcome: Open\nMitigation: Cache every response so runs resume; retry with back-off; keep more than one candidate vendor",
+      "comments": [
+        {
+          "created_at": "2026-12-01T21:00:00Z",
+          "body": "Outcome: Happened (I1, I3). Caching and the vendor fallback (D2) contained it"
+        }
+      ],
+      "number": 11
+    },
+    {
+      "title": "Results don't generalize beyond one model",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:30:00Z",
+      "closed_at": "2026-12-03T20:00:00Z",
+      "labels": [
+        "risk"
+      ],
+      "body": "ID: R2\nLikelihood: Medium\nImpact: High\nOutcome: Open\nMitigation: Second model from a different family (M4)",
+      "comments": [
+        {
+          "created_at": "2026-12-03T20:00:00Z",
+          "body": "Outcome: Tested: pattern held, with a twist (see ship decision)"
+        }
+      ],
+      "number": 12
+    },
+    {
+      "title": "8 GB laptop can't run a useful local model",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:30:00Z",
+      "closed_at": "2026-12-03T16:00:00Z",
+      "labels": [
+        "risk"
+      ],
+      "body": "ID: R3\nLikelihood: High\nImpact: Medium\nOutcome: Open\nMitigation: Size the model to the RAM; don't make the local run critical-path",
+      "comments": [
+        {
+          "created_at": "2026-12-01T22:00:00Z",
+          "body": "Outcome: Happened (I4)"
+        },
+        {
+          "created_at": "2026-12-03T16:00:00Z",
+          "body": "Outcome: Happened (I4). Local run cut to a labelled pilot (D4)"
+        }
+      ],
+      "number": 13
+    },
+    {
+      "title": "Scoring bugs make results wrong",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:30:00Z",
+      "closed_at": "2026-12-03T16:30:00Z",
+      "labels": [
+        "risk"
+      ],
+      "body": "ID: R4\nLikelihood: Medium\nImpact: High\nOutcome: Open\nMitigation: Unit tests on the scorer; spot-check surprising results by hand",
+      "comments": [
+        {
+          "created_at": "2026-12-03T16:30:00Z",
+          "body": "Outcome: Happened (I6). Caught by the spot-check before publishing"
+        }
+      ],
+      "number": 14
+    },
+    {
+      "title": "Model versions get retired, so results can't be reproduced",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:30:00Z",
+      "closed_at": null,
+      "labels": [
+        "risk"
+      ],
+      "body": "ID: R5\nLikelihood: Medium\nImpact: Medium\nOutcome: Open\nMitigation: Commit every raw response and the exact model IDs",
+      "comments": [
+        {
+          "created_at": "2026-12-01T21:00:00Z",
+          "body": "Outcome: Open. One candidate model was already closed to new users (I3)"
+        }
+      ],
+      "number": 15
+    },
+    {
+      "title": "Synthetic claims with planted discrepancies exercise the same failure modes as real claims",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:35:00Z",
+      "closed_at": null,
+      "labels": [
+        "assumption"
+      ],
+      "body": "ID: A1\nStatus: Unverified. Real claims are out of scope for privacy",
+      "comments": [],
+      "number": 16
+    },
+    {
+      "title": "One run per model is enough for a directional answer",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:35:00Z",
+      "closed_at": null,
+      "labels": [
+        "assumption"
+      ],
+      "body": "ID: A2\nStatus: Accepted, stated as a caveat",
+      "comments": [],
+      "number": 17
+    },
+    {
+      "title": "Free tiers have enough capacity for 50 calls per model",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:35:00Z",
+      "closed_at": "2026-12-03T17:00:00Z",
+      "labels": [
+        "assumption"
+      ],
+      "body": "ID: A3\nStatus: Unverified",
+      "comments": [
+        {
+          "created_at": "2026-12-01T21:00:00Z",
+          "body": "Status: Wrong for Google's free Gemma and Flash"
+        },
+        {
+          "created_at": "2026-12-03T17:00:00Z",
+          "body": "Status: Wrong for Google's free Gemma and Flash; right for Groq"
+        }
+      ],
+      "number": 18
+    },
+    {
+      "title": "$0 budget: free tiers and local compute only",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T14:40:00Z",
+      "closed_at": "2026-11-30T14:40:00Z",
+      "labels": [
+        "decision"
+      ],
+      "body": "ID: D1\nWhy: The point is evidence anyone can reproduce for free",
+      "comments": [],
+      "number": 19
+    },
+    {
+      "title": "Gemma 4 31B free endpoint overloaded (repeated 503s, 2-4 minutes per answer)",
+      "milestone": 4,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T20:00:00Z",
+      "closed_at": "2026-12-01T21:00:00Z",
+      "labels": [
+        "issue"
+      ],
+      "body": "ID: I1\n",
+      "comments": [
+        {
+          "created_at": "2026-12-01T21:00:00Z",
+          "body": "Resolution: Kept the 3 finished claims; moved to other candidates (D2)"
+        }
+      ],
+      "number": 20
+    },
+    {
+      "title": "A slow response (no answer within 180 s) crashed the run instead of retrying",
+      "milestone": 3,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-11-30T21:00:00Z",
+      "closed_at": "2026-11-30T23:45:00Z",
+      "labels": [
+        "issue"
+      ],
+      "body": "ID: I2\n",
+      "comments": [
+        {
+          "created_at": "2026-11-30T23:45:00Z",
+          "body": "Resolution: Timeouts back off and retry like a 503; timeout raised to 300 s; test added"
+        }
+      ],
+      "number": 21
+    },
+    {
+      "title": "Gemini 3.5 Flash overloaded; Gemini 2.5 Flash closed to new users",
+      "milestone": 4,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-01T15:00:00Z",
+      "closed_at": "2026-12-01T21:00:00Z",
+      "labels": [
+        "issue"
+      ],
+      "body": "ID: I3\n",
+      "comments": [
+        {
+          "created_at": "2026-12-01T21:00:00Z",
+          "body": "Resolution: Switched vendor (D2)"
+        }
+      ],
+      "number": 22
+    },
+    {
+      "title": "Local model is Llama 3.2 3B, not Qwen 2.5 7B",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-01T16:30:00Z",
+      "closed_at": "2026-12-01T16:30:00Z",
+      "labels": [
+        "decision"
+      ],
+      "body": "ID: D3\nWhy: 8 GB RAM; the 7B model needs more headroom",
+      "comments": [],
+      "number": 23
+    },
+    {
+      "title": "Llama 3.2 3B on the laptop: 5-8 min per claim, stalled on claim 5",
+      "milestone": 4,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-01T17:00:00Z",
+      "closed_at": "2026-12-03T16:00:00Z",
+      "labels": [
+        "issue"
+      ],
+      "body": "ID: I4\n",
+      "comments": [
+        {
+          "created_at": "2026-12-03T16:00:00Z",
+          "body": "Resolution: Stopped the run; kept 4 claims as a pilot (D4)"
+        }
+      ],
+      "number": 24
+    },
+    {
+      "title": "Groq provider",
+      "milestone": 3,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-01T18:00:00Z",
+      "closed_at": "2026-12-01T19:00:00Z",
+      "labels": [],
+      "body": "",
+      "number": 25
+    },
+    {
+      "title": "Create a Groq account and API key",
+      "milestone": 4,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-01T21:00:00Z",
+      "closed_at": "2026-12-03T15:00:00Z",
+      "labels": [
+        "ask"
+      ],
+      "body": "",
+      "number": 26
+    },
+    {
+      "title": "Second model moves from Google's free tier to gpt-oss-120b on Groq",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-01T21:00:00Z",
+      "closed_at": "2026-12-01T21:00:00Z",
+      "labels": [
+        "decision"
+      ],
+      "body": "ID: D2\nWhy: Google's free endpoints were overloaded or closed (I1, I3); Groq's free limits cover the 50 calls",
+      "comments": [],
+      "number": 27
+    },
+    {
+      "title": "Groq sign-in failed with both GitHub and Google",
+      "milestone": 4,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-03T13:00:00Z",
+      "closed_at": "2026-12-03T15:00:00Z",
+      "labels": [
+        "issue"
+      ],
+      "body": "ID: I5\n",
+      "comments": [
+        {
+          "created_at": "2026-12-03T15:00:00Z",
+          "body": "Resolution: Resolved the same morning; key created"
+        }
+      ],
+      "number": 28
+    },
+    {
+      "title": "Scorer compared money as floating-point numbers, so a 1-cent miss could fail the 1-cent tolerance",
+      "milestone": 5,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-03T16:00:00Z",
+      "closed_at": "2026-12-03T16:30:00Z",
+      "labels": [
+        "issue"
+      ],
+      "body": "ID: I6\n",
+      "comments": [
+        {
+          "created_at": "2026-12-03T16:30:00Z",
+          "body": "Resolution: Compare in whole cents; test added; all results rescored"
+        }
+      ],
+      "number": 29
+    },
+    {
+      "title": "Local run published as a 4-claim pilot, clearly labelled",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-03T16:00:00Z",
+      "closed_at": "2026-12-03T16:00:00Z",
+      "labels": [
+        "decision"
+      ],
+      "body": "ID: D4\nWhy: A full run would take days on this laptop; 4 claims already showed a consistent pattern",
+      "comments": [],
+      "number": 30
+    },
+    {
+      "title": "Publish the scorer bug (I6) in the README instead of fixing it quietly",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-03T16:45:00Z",
+      "closed_at": "2026-12-03T16:45:00Z",
+      "labels": [
+        "decision"
+      ],
+      "body": "ID: D6\nWhy: Readers need to know the numbers were checked and what changed",
+      "comments": [],
+      "number": 31
+    },
+    {
+      "title": "Gemma's 3-claim partial run left out of the comparison",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-03T17:00:00Z",
+      "closed_at": "2026-12-03T17:00:00Z",
+      "labels": [
+        "decision"
+      ],
+      "body": "ID: D5\nWhy: Too small to say anything; it would add noise, not evidence",
+      "comments": [],
+      "number": 32
+    },
+    {
+      "title": "gpt-oss ran at low reasoning effort to fit the free tokens-per-minute limit",
+      "milestone": null,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-03T17:00:00Z",
+      "closed_at": null,
+      "labels": [
+        "risk"
+      ],
+      "body": "ID: R6\nLikelihood: Medium\nImpact: Medium\nOutcome: Open. Logged as a caveat in the README\nMitigation: State it as a caveat next to the result",
+      "comments": [],
+      "number": 33
+    },
+    {
+      "title": "Dashboard model picker",
+      "milestone": 5,
+      "assignees": [
+        "Dev-Fola"
+      ],
+      "created_at": "2026-12-03T17:30:00Z",
+      "closed_at": "2026-12-03T18:30:00Z",
+      "labels": [],
+      "body": "",
+      "number": 34
+    }
+  ]
+}

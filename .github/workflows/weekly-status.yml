@@ -1,0 +1,35 @@
+name: Weekly status report
+# Reads this repo's milestones and issues, writes reports/status-<date>.md and
+# reports/raid-<date>.md, and commits them. Mondays 13:17 UTC (7:17am Dallas).
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["status_agent/**", ".github/workflows/weekly-status.yml"]
+permissions:
+  contents: write
+  issues: read
+concurrency: weekly-status
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Write report
+        run: python -m status_agent report --repo "${{ github.repository }}" --program "Program Status Agent build" --out reports
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet && exit 0
+          git commit -m "Status report $(date -u +%F) [skip ci]"
+          git pull --rebase
+          git push
