@@ -53,6 +53,7 @@ class Assessment:
     opened: list[Issue]
     closed_items: list[Issue]
     reasons: list[str]
+    day_complete: bool = True
 
     def by_status(self, status: str) -> list[MilestoneStatus]:
         return [m for m in self.milestones if m.status == status]
@@ -67,17 +68,17 @@ def _done_at(m: Milestone) -> datetime | None:
     return None
 
 
-def assess_milestone(m: Milestone, as_of: date, s: Settings) -> MilestoneStatus:
+def assess_milestone(m: Milestone, as_of: date, s: Settings, day_complete: bool = True) -> MilestoneStatus:
     done_at = _done_at(m)
     baseline = m.baseline_due or m.due_on
     if done_at:
         done_on = done_at.date()
         late = (done_on - baseline).days if baseline else 0
         return MilestoneStatus(m, DONE, done_on=done_on, days_late=max(late, 0))
-    # Open at end of day `as_of`.
-    if baseline and baseline <= as_of:
+    # Open on `as_of`. A milestone due today is only late once the day is over.
+    if baseline and (baseline < as_of or (baseline == as_of and day_complete)):
         days = (as_of - baseline).days
-        if m.due_on and m.due_on > as_of:
+        if m.due_on and m.due_on > baseline and (m.due_on > as_of or not day_complete):
             return MilestoneStatus(m, LATE, days_late=days, replanned_to=m.due_on,
                                    reasons=[f"baseline {day(baseline)} missed; re-planned to {day(m.due_on)}"])
         return MilestoneStatus(m, LATE, days_late=days,
@@ -135,10 +136,12 @@ def issue_flags(program: Program, s: Settings) -> list[Flag]:
     return flags
 
 
-def assess(program: Program, since: date | None = None, settings: Settings | None = None) -> Assessment:
+def assess(program: Program, since: date | None = None, settings: Settings | None = None,
+           day_complete: bool = True) -> Assessment:
+    """day_complete=False for a report run during the as-of day (e.g. a live run today)."""
     s = settings or Settings()
     since = since or program.as_of - timedelta(days=6)
-    statuses = [assess_milestone(m, program.as_of, s) for m in program.milestones]
+    statuses = [assess_milestone(m, program.as_of, s, day_complete) for m in program.milestones]
     _propagate_dependencies(statuses)
     flags = issue_flags(program, s)
 
@@ -165,4 +168,4 @@ def assess(program: Program, since: date | None = None, settings: Settings | Non
     else:
         overall = GREEN
         reasons.append("all milestones done" if all_done else "all open milestones on track")
-    return Assessment(program, since, overall, all_done, statuses, flags, opened, closed_items, reasons)
+    return Assessment(program, since, overall, all_done, statuses, flags, opened, closed_items, reasons, day_complete)

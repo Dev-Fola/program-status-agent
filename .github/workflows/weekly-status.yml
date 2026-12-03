@@ -1,7 +1,10 @@
 name: Weekly status report
 # Reads this repo's milestones and issues, writes reports/status-<date>.md and
-# reports/raid-<date>.md, and commits them. Mondays 13:17 UTC (7:17am Dallas).
+# reports/raid-<date>.md, and commits them. Mondays 13:17 UTC (7:17am Dallas),
+# and again whenever an issue is opened, closed, relabelled or moved between milestones.
 on:
+  issues:
+    types: [opened, closed, reopened, labeled, unlabeled, milestoned, demilestoned]
   schedule:
     - cron: "17 13 * * 1"
   workflow_dispatch:
@@ -16,8 +19,8 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - name: Write report
         run: python -m status_agent report --repo "${{ github.repository }}" --program "Program Status Agent build" --out reports

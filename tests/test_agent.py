@@ -217,3 +217,10 @@ def test_export_shapes_api_data():
     assert i["milestone"] == 1 and i["comments"][0]["body"] == "Resolution: done"
     p = view_as_of(out, date(2026, 12, 3))
     assert p.milestones[0].due_on == date(2026, 12, 7) and p.issues[0].fields["resolution"] == "done"
+
+
+def test_due_today_is_not_late_until_the_day_ends():
+    s = snap([ms(1, "M1", "2026-11-10")], [issue(1, 1), issue(2, 1, closed="2026-11-09T00:00:00Z")])
+    _, during = statuses(s, date(2026, 11, 10), day_complete=False)
+    _, after = statuses(s, date(2026, 11, 10), day_complete=True)
+    assert during["M1"].status == ON_TRACK and after["M1"].status == LATE

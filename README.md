@@ -4,7 +4,7 @@ Turns a GitHub repo's **milestones and issues** into a weekly **status report** 
 
 Every status and RAG colour is decided by **rules in code**, so the same issues always give the same report. An LLM (free tier on Groq) only rewrites the summary paragraph, and its output is checked against the rule output before it is used.
 
-**Status:** built and tested. It runs every Monday on this repo's own issues ([latest reports](reports/)). It has not yet been used on a team's program.
+**Status:** built and tested. It runs on this repo's own issues: the build of this agent is tracked as [milestones and issues](https://github.com/Dev-Fola/program-status-agent/issues?q=is%3Aissue), and the report refreshes every Monday and whenever an issue changes ([reports](reports/)). It has not yet been used on a team's program.
 
 [![CI](https://github.com/Dev-Fola/program-status-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-Fola/program-status-agent/actions/workflows/ci.yml)
 
@@ -34,7 +34,7 @@ flowchart LR
    | Milestone status | Rule |
    |---|---|
    | Done | All its task issues closed (or the milestone closed). Days late = done date minus baseline date |
-   | Late | Still open at end of day on or after its baseline due date. If a later due date was set, it's **re-planned**; if not, there's **no recovery date** |
+   | Late | Still open after its baseline due date (a milestone due today turns late when the day ends). If a later due date was set, it's **re-planned**; if not, there's **no recovery date** |
    | At risk | Has an open `blocked` issue, or is due within 2 days with under half its tasks closed, or waits on a milestone that is late or at risk |
    | On track | Anything else |
 
@@ -99,7 +99,7 @@ pytest -q
 
 ## Weekly run
 
-[.github/workflows/weekly-status.yml](.github/workflows/weekly-status.yml) runs every Monday (and on demand), reads this repo's issues with the built-in Actions token, and commits `reports/status-<date>.md` and `reports/raid-<date>.md`. Add a `GROQ_API_KEY` repository secret to turn on the AI summary. Everything runs on free tiers.
+[.github/workflows/weekly-status.yml](.github/workflows/weekly-status.yml) runs every Monday, on demand, and whenever an issue is opened, closed, relabelled or moved between milestones. It reads this repo's issues with the built-in Actions token, and commits `reports/status-<date>.md` and `reports/raid-<date>.md`. Add a `GROQ_API_KEY` repository secret to turn on the AI summary. Everything runs on free tiers.
 
 ## Limits
 

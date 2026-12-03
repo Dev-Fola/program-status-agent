@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--snapshot", help="snapshot JSON file")
     src.add_argument("--repo", help="owner/name: read live from GitHub (needs GITHUB_TOKEN)")
     rep.add_argument("--program", help="program name for the report header")
-    rep.add_argument("--as-of", type=date.fromisoformat, default=None, help="YYYY-MM-DD, default today (UTC)")
+    rep.add_argument("--as-of", type=date.fromisoformat, default=None, help="YYYY-MM-DD: report as of the end of that day. Default: now (UTC)")
     rep.add_argument("--since", type=date.fromisoformat, default=None, help="start of the reporting period, default 6 days before as-of")
     rep.add_argument("--out", default="reports", help="output folder")
     rep.add_argument("--no-ai", action="store_true", help="always use the template summary")
@@ -50,9 +50,11 @@ def main(argv: list[str] | None = None) -> int:
     snap = load_snapshot(args.snapshot) if args.snapshot else github.export(args.repo, program=args.program)
     if args.program:
         snap["program"] = args.program
-    as_of = args.as_of or datetime.now(timezone.utc).date()
+    today = datetime.now(timezone.utc).date()
+    as_of = args.as_of or today
     program = view_as_of(snap, as_of)
-    a = assess(program, since=args.since, settings=Settings(stale_days=args.stale_days))
+    a = assess(program, since=args.since, settings=Settings(stale_days=args.stale_days),
+               day_complete=args.as_of is not None)  # explicit date = end of that day; default = now
     summary = summarize(a, use_ai=not args.no_ai)
 
     out = Path(args.out)
