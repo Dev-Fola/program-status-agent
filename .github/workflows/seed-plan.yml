@@ -1,0 +1,19 @@
+name: Seed program plan
+# Creates the labels, milestones and issues in program/plan.json. Safe to re-run.
+on:
+  push:
+    branches: [main]
+    paths: ["program/plan.json"]
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/seed_github.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

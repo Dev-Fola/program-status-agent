@@ -1,0 +1,37 @@
+{
+  "program": "Program Status Agent build",
+  "labels": {
+    "risk": "d93f0b",
+    "assumption": "fbca04",
+    "issue": "b60205",
+    "decision": "0e8a16",
+    "blocked": "000000",
+    "ask": "1d76db"
+  },
+  "milestones": [
+    {"key": "M1", "title": "Core engine: rules, RAID log, status report", "due": "2026-12-03", "depends": "—"},
+    {"key": "M2", "title": "Demo: regenerate the eval program's Dec 1 and Dec 3 reports", "due": "2026-12-03", "depends": "M1"},
+    {"key": "M3", "title": "Weekly GitHub Action and CI", "due": "2026-12-03", "depends": "M1"},
+    {"key": "M4", "title": "AI summary live on Groq free tier", "due": "2026-12-07", "depends": "M3"}
+  ],
+  "issues": [
+    {"title": "Snapshot model with as-of replay of closes, labels, comments and due dates", "milestone": "M1"},
+    {"title": "Milestone status rules and overall RAG", "milestone": "M1"},
+    {"title": "RAID log from labelled issues", "milestone": "M1"},
+    {"title": "Status report renderer", "milestone": "M1"},
+    {"title": "GitHub export: stdlib REST client for milestones, issues, label events and comments", "milestone": "M1"},
+    {"title": "Eval program snapshot rebuilt from its program pack", "milestone": "M2"},
+    {"title": "Regenerate the Dec 1 and Dec 3 reports and compare with the hand-written ones", "milestone": "M2"},
+    {"title": "CI: pytest on every push, plus a check that the demo reports regenerate unchanged", "milestone": "M3"},
+    {"title": "Weekly workflow reads this repo's issues and commits the report", "milestone": "M3"},
+    {"title": "AI summary with a number and colour guard, template fallback", "milestone": "M4"},
+    {"title": "Add the GROQ_API_KEY repository secret", "milestone": "M4", "labels": ["ask"],
+     "body": "Owner action: repo Settings > Secrets and variables > Actions > New repository secret, name GROQ_API_KEY.\nUntil then the weekly report uses the template summary."},
+    {"title": "Groq free-tier limits or a retired model break the AI summary", "milestone": "M4", "labels": ["risk"],
+     "body": "ID: R1\nLikelihood: Medium\nImpact: Low\nMitigation: Any failure falls back to the template summary; the model is set by STATUS_AGENT_MODEL\nOutcome: Open"},
+    {"title": "Rules decide every status and colour; the AI only writes the summary", "labels": ["decision"], "state": "closed",
+     "body": "ID: D1\nWhy: The same issues must always give the same report, and a model's guess must never change a RAG colour"},
+    {"title": "A milestone is done when all its task issues are closed", "labels": ["assumption"],
+     "body": "ID: A1\nStatus: Accepted. GitHub milestones don't close themselves, so the agent counts the issues"}
+  ]
+}
