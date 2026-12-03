@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from typing import Callable
@@ -134,7 +135,10 @@ def summarize(a: Assessment, use_ai: bool = True,
     try:
         reply = (post or _groq_post)(payload, key)
         text = reply["choices"][0]["message"]["content"].strip()
-    except Exception as exc:  # network, quota, bad response: never break the report
+    except urllib.error.HTTPError as exc:  # quota, bad key, retired model: never break the report
+        detail = exc.read().decode(errors="replace")[:160].replace("\n", " ")
+        return Summary(base, "template", f"AI call failed: HTTP {exc.code} {detail}")
+    except Exception as exc:  # network or malformed response
         return Summary(base, "template", f"AI call failed ({type(exc).__name__})")
     problem = check_summary(text, fact_sheet)
     if problem:
