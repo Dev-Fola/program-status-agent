@@ -144,6 +144,9 @@ def assess(program: Program, since: date | None = None, settings: Settings | Non
     statuses = [assess_milestone(m, program.as_of, s, day_complete) for m in program.milestones]
     _propagate_dependencies(statuses)
     flags = issue_flags(program, s)
+    if statuses and all(m.status == DONE for m in statuses):
+        # A closed program has nothing left to chase: drop hygiene nags, keep blockers/asks.
+        flags = [f for f in flags if f.kind not in ("stale", "unassigned")]
 
     in_period = lambda ts: ts is not None and since <= ts.date() <= program.as_of  # noqa: E731
     opened = [i for i in program.issues if in_period(i.created_at)]

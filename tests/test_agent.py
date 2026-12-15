@@ -224,3 +224,14 @@ def test_due_today_is_not_late_until_the_day_ends():
     _, during = statuses(s, date(2026, 11, 10), day_complete=False)
     _, after = statuses(s, date(2026, 11, 10), day_complete=True)
     assert during["M1"].status == ON_TRACK and after["M1"].status == LATE
+
+
+def test_closed_program_has_no_stale_nags():
+    s = snap([ms(1, "M1", "2026-11-10")], [
+        issue(1, 1, closed="2026-11-09T00:00:00Z"),
+        issue(2, labels=["risk"], created="2026-11-01T00:00:00Z"),
+    ])
+    a = assess(view_as_of(s, date(2026, 12, 1)))
+    assert a.closed and not [f for f in a.flags if f.kind == "stale"]
+    open_prog = snap([ms(1, "M1", "2026-12-30")], [issue(1, 1), issue(2, labels=["risk"], created="2026-11-01T00:00:00Z")])
+    assert any(f.kind == "stale" for f in assess(view_as_of(open_prog, date(2026, 12, 1))).flags)
